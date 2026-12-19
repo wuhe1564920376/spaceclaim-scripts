@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="免费下载 SpaceClaim Python 脚本，预览法兰盘、错列针肋和离心叶轮的几何模型与源代码。">
+  <meta name="theme-color" content="#102c57">
+  <meta name="referrer" content="no-referrer">
+  <title>SpaceClaim 脚本库 · SC Scripts</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="SC Scripts 首页"><img src="assets/mark.svg" alt="">SC Scripts</a>
+      <nav class="nav" aria-label="主导航">
+        <button id="library" class="active" aria-pressed="true">脚本库</button>
+        <button id="saved" aria-pressed="false">我的收藏<span id="savedNum"></span></button>
+        <button id="help">使用指南</button>
+      </nav>
+      <div class="bar-right">
+        <a class="repository" aria-label="在 GitHub 上查看项目" href="https://github.com/wuhe1564920376/spaceclaim-scripts" rel="noopener" target="_blank">
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .63a11.73 11.73 0 0 0-3.71 22.86c.59.1.8-.26.8-.57v-2.18c-3.26.71-3.95-1.4-3.95-1.4-.53-1.34-1.3-1.7-1.3-1.7-1.06-.73.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.05 1.79 2.74 1.27 3.41.97.1-.76.41-1.27.75-1.56-2.6-.3-5.34-1.31-5.34-5.8 0-1.28.46-2.33 1.21-3.15-.12-.29-.52-1.49.11-3.1 0 0 .99-.31 3.23 1.2a11.1 11.1 0 0 1 5.88 0c2.24-1.51 3.22-1.2 3.22-1.2.64 1.61.24 2.81.12 3.1.75.82 1.21 1.87 1.21 3.15 0 4.5-2.75 5.5-5.36 5.79.42.37.79 1.08.79 2.18v3.22c0 .31.21.68.81.57A11.73 11.73 0 0 0 12 .63Z"/></svg>
+          <span>GitHub</span><i data-icon="out"></i>
+        </a>
+        <a class="btn solid all" href="scripts/spaceclaim-scripts.zip" download="spaceclaim-scripts.zip" title="下载 3 个已发布脚本的 ZIP 压缩包"><i data-icon="download"></i>打包下载</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap hero-content">
+        <div class="intro">
+          <h1>SpaceClaim <span>脚本库</span></h1>
+          <p>工程建模 Python 脚本，支持在线预览源码和下载。</p>
+          <div class="search">
+            <i data-icon="search"></i>
+            <input id="query" placeholder="搜索脚本名称、功能或关键词" type="search" aria-label="搜索脚本" autocomplete="off" spellcheck="false">
+            <kbd>/</kbd>
+            <button id="clear" aria-label="清空搜索" hidden><i data-icon="close"></i></button>
+          </div>
+        </div>
+        <button class="feature" title="查看简化离心叶轮脚本" aria-label="查看简化离心叶轮脚本" data-open="impeller">
+          <svg class="drawing" viewBox="0 0 590 306" aria-hidden="true" fill="none">
+            <defs>
+              <pattern id="cross" width="80" height="80" patternUnits="userSpaceOnUse"><path stroke="#a0d8ff" opacity=".5" d="M0 3h6M3 0v6"/></pattern>
+            </defs>
+            <path fill="url(#cross)" d="M0 0h590v306H0z" opacity=".55"/>
+            <g transform="rotate(-12 297 160)" stroke="#87ceff">
+              <ellipse cx="297" cy="160" rx="237" ry="122" opacity=".42"/>
+              <ellipse cx="297" cy="160" rx="248" ry="129" opacity=".58" stroke-dasharray="5 7"/>
+              <ellipse cx="297" cy="160" rx="205" ry="108" opacity=".5" stroke-dasharray="16 3 2 3"/>
+              <path d="M0 160H595M297 -17V344" opacity=".5" stroke-dasharray="22 6 4 6"/>
+              <path d="M60 152v16 M534 152v16 M289 38h16 M289 282h16" opacity=".8"/>
+            </g>
+          </svg>
+          <img src="assets/hero.webp" class="hero-model" alt="带轴孔和 12 片弯叶片的离心叶轮" fetchpriority="high">
+          <svg class="drawing labels" viewBox="0 0 590 306" aria-hidden="true" fill="none">
+            <g stroke="#a7d8ff" stroke-width="1.1"><path d="m404 78 48-42h86M161 245l-37 22H25"/><circle cx="404" cy="78" r="3.2" fill="white"/><circle cx="161" cy="245" r="3.2" fill="white"/></g>
+            <g fill="#c1e7ff" font-family="Consolas,monospace" font-size="13"><text x="465" y="28">12 × 30°</text><text x="27" y="259">Ø160 mm</text></g>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="wrap shelf" id="shelf">
+      <div class="controls">
+        <div class="filters" role="group" aria-label="脚本分类">
+          <button class="chosen" data-filter="all" aria-pressed="true">全部脚本</button>
+          <button data-filter="general" aria-pressed="false">通用建模</button>
+          <button data-filter="thermal" aria-pressed="false">传热冷却</button>
+          <button data-filter="rotor" aria-pressed="false">叶轮机械</button>
+        </div>
+        <div class="right-tools">
+          <span id="count" role="status"></span>
+          <div class="views" role="group" aria-label="显示方式">
+            <button data-mode="grid" title="卡片视图" aria-label="卡片视图" aria-pressed="true"><i data-icon="grid"></i></button>
+            <button data-mode="list" title="列表视图" aria-label="列表视图" aria-pressed="false"><i data-icon="list"></i></button>
+          </div>
+        </div>
+      </div>
+      <div id="cards" class="cards"></div>
+      <div class="empty" id="empty" hidden>
+        <i data-icon="search"></i>
+        <h2 id="empty-title"></h2><p id="empty-note"></p><button class="btn soft" id="reset">查看全部脚本</button>
+      </div>
+      <noscript>请在浏览器中启用 JavaScript 查看脚本。也可使用顶部的“打包下载”保存全部示例。</noscript>
+      <section class="coming" id="later" aria-labelledby="upcoming-title">
+        <h2 id="upcoming-title">待补充脚本</h2>
+        <ul id="planned"></ul>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap foot"><span>SC Scripts　·　个人项目，与 Ansys 官方无隶属关系。</span>
+    <a href="https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/spaceclaim/Discovery/user_manual/scripting.html" rel="noopener" target="_blank">SpaceClaim 脚本文档 <i data-icon="out"></i></a>
+  </div></footer>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div class="notice" role="status" id="notice" hidden></div>
+</body>
+</html>
